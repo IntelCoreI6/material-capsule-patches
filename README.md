@@ -6,9 +6,9 @@ The patch is based on [MorpheApp/morphe-patches-template](https://github.com/Mor
 
 Repository: <https://github.com/IntelCoreI6/material-capsule-patches>
 
-Prebuilt downloads are attached to the [v1.0.0 release](https://github.com/IntelCoreI6/material-capsule-patches/releases/tag/v1.0.0):
+Prebuilt downloads are attached to the [v1.0.1 release](https://github.com/IntelCoreI6/material-capsule-patches/releases/tag/v1.0.1):
 
-- `patches-1.0.0.mpp` — Morphe patch bundle
+- `patches-1.0.1.mpp` — Morphe patch bundle
 - `Material_Capsule_20.8_208_autopro.apk` — already patched and signed test APK for version 20.8
 
 ## What the patch does
@@ -17,6 +17,7 @@ Prebuilt downloads are attached to the [v1.0.0 release](https://github.com/Intel
 
 - The encrypted entitlement reader returns `true`.
 - The DataStore-to-entitlement flow emits `true` to every observer, which covers the app's premium feature gates.
+- PairIP's `LicenseClient.checkLicense(Context)` entry point returns immediately, so the Play “Get this app from Play” paywall is not shown on the re-signed test build.
 
 The result is that Pro/premium features are enabled automatically. No Play purchase, product key, authentication button, or extra UI is needed.
 
@@ -49,7 +50,7 @@ The patch bundle is written to `patches/build/libs/patches-*.mpp`.
 2. Patch the original `Material_Capsule_20.8_208.apk` with **Auto-unlock Pro features** selected.
 3. Install the patched APK. Android requires an uninstall of the Play-signed copy first because the signing key changes. Back up app data first if needed.
 
-Alternatively, install `Material_Capsule_20.8_208_autopro.apk` directly from the v1.0.0 release.
+Alternatively, install `Material_Capsule_20.8_208_autopro.apk` directly from the v1.0.1 release.
 
 ## Private testing only
 

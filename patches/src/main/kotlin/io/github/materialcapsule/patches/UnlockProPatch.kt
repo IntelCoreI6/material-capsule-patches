@@ -16,7 +16,7 @@ import io.github.materialcapsule.patches.shared.Constants.COMPATIBILITY_MATERIAL
 @Suppress("unused")
 val unlockProPatch = patch(
     name = "Auto-unlock Pro features",
-    description = "Automatically enables all Pro features without a purchase or product key. For private owner-testing builds only.",
+    description = "Automatically enables all Pro features and bypasses the Play license-check paywall. For private owner-testing builds only.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MATERIAL_CAPSULE)
@@ -55,5 +55,10 @@ val unlockProPatch = patch(
                 return-object v0
             """,
         )
+
+        // Re-signing a Play-distributed APK makes PairIP's license check show
+        // its "Get this app from Play" paywall. Disable the local entry point
+        // so neither the Application nor the ContentProvider starts it.
+        LicenseCheckFingerprint.method.addInstructions(0, "return-void")
     }
 }
