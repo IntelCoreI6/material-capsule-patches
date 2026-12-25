@@ -10,16 +10,16 @@ plugins {
     alias(libs.plugins.animalsniffer)
 }
 
-group = "io.github.materialcapsule"
+group = "io.github.intelcorei6.premiumpatches"
 
 patches {
     about {
-        name = "Material Capsule Private Test Patches"
-        description = "Private owner-testing patches for Material Capsule"
+        name = "Premium Private Test Patches"
+        description = "Private owner-testing patches for Material Capsule and Pro Launcher"
         source = "local"
-        author = "Material Capsule"
+        author = "IntelCoreI6"
         contact = "na"
-        website = "na"
+        website = "https://github.com/IntelCoreI6/premium-patches"
         license = "GPLv3"
     }
 }
